@@ -11,8 +11,11 @@ namespace pryRoldanRegistroVentas
         string vProducto = "";
         int vCantidad = 0;
         int vPrecio = 0;
-
-
+       
+       
+        
+       
+   
         private void maskedTextBox1_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
         {
 
@@ -75,7 +78,7 @@ namespace pryRoldanRegistroVentas
 
             lblResultado.Text +=
                  vFecha + " " + vProducto
-                 + " " + "Cantidad: " + vCantidad + " " + "$" + vPrecio;
+                 + " " + "Cantidad: " + vCantidad + " " + "$" + vPrecio + "\n";
             LimpiarResultados();
         }
 

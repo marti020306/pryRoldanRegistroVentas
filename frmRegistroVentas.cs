@@ -11,20 +11,21 @@ namespace pryRoldanRegistroVentas
         string vProducto = "";
         int vCantidad = 0;
         int vPrecio = 0;
-       
-       
-        
-       
-   
-        private void maskedTextBox1_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
+
+        struct RegistroVentas
         {
+            public string Fecha;
+            public string Producto;
+            public string Cantidad;
+            public string Precio;
 
         }
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
+        private RegistroVentas[] vectorVentas = new RegistroVentas[100];
+        private int indice = 0;
 
-        }
+
+
 
         private void cbxProducto_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -56,30 +57,40 @@ namespace pryRoldanRegistroVentas
         {
             if (MessageBox.Show("¿Está seguro que desea cancelar la venta?", "Venta", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                // Limpiar los controles
-                cbxProducto.SelectedIndex = -1;
-                nudCantidad.Value = 0;
-                mtxPrecioUnitario.Clear();
-                mtxPrecioUnitario.Enabled = false;
-                nudCantidad.Enabled = false;
-                dtpFecha.Value = DateTime.Now;
-                cbxProducto.Focus();
+                this.Close();
             }
         }
 
         private void cmdAceptar_Click(object sender, EventArgs e)
         {
-            vFecha = dtpFecha.Value;
-            vProducto = cbxProducto.Text;
-            vCantidad = Convert.ToInt32(nudCantidad.Value);
-            vPrecio = Convert.ToInt32(mtxPrecioUnitario.Text);
+            
+            if (cbxProducto.SelectedIndex == -1 || nudCantidad.Value == 0 || mtxPrecioUnitario.Text == "")
+            {
+                MessageBox.Show("Faltan completar datos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            else
+            {
+                vFecha = dtpFecha.Value;
+                vProducto = cbxProducto.Text;
+                vCantidad = Convert.ToInt32(nudCantidad.Value);
+                vPrecio = Convert.ToInt32(mtxPrecioUnitario.Text);
 
-            //Mostrar Resultados
+                //Mostrar Resultados
+                lblResultado.Text +=
+                    vFecha + " " + vProducto
+                    + " " + "Cantidad: " + vCantidad + " " + "$" + vPrecio + "\n";
+                LimpiarResultados();
 
-            lblResultado.Text +=
-                 vFecha + " " + vProducto
-                 + " " + "Cantidad: " + vCantidad + " " + "$" + vPrecio + "\n";
-            LimpiarResultados();
+                vectorVentas[indice] = new RegistroVentas
+                {
+                    Fecha = vFecha.ToShortDateString(),
+                    Producto = vProducto,
+                    Cantidad = vCantidad.ToString(),
+                    Precio = vPrecio.ToString()
+                };
+                indice++;
+            }
         }
 
         private void LimpiarResultados()

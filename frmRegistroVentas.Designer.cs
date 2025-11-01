@@ -99,6 +99,7 @@
             // 
             // cbxProducto
             // 
+            cbxProducto.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxProducto.FormattingEnabled = true;
             cbxProducto.Items.AddRange(new object[] { "CPU", "RAM", "GABINETE" });
             cbxProducto.Location = new Point(172, 187);
@@ -122,7 +123,7 @@
             mtxPrecioUnitario.Name = "mtxPrecioUnitario";
             mtxPrecioUnitario.Size = new Size(250, 27);
             mtxPrecioUnitario.TabIndex = 8;
-            mtxPrecioUnitario.MaskInputRejected += maskedTextBox1_MaskInputRejected;
+           
             // 
             // cmdAceptar
             // 
@@ -172,7 +173,7 @@
             Controls.Add(lblTitulo);
             Name = "frmRegistroVentas";
             Text = "Registro De Ventas";
-            Load += Form1_Load;
+           
             ((System.ComponentModel.ISupportInitialize)nudCantidad).EndInit();
             ResumeLayout(false);
             PerformLayout();

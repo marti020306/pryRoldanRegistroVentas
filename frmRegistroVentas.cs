@@ -6,35 +6,27 @@ namespace pryRoldanRegistroVentas
         {
             InitializeComponent();
         }
-        // Declarar variables
-        DateTime vFecha = DateTime.Now;
-        string vProducto = "";
-        int vCantidad = 0;
-        int vPrecio = 0;
 
         struct RegistroVentas
         {
-            public string Fecha;
+            public DateTime Fecha;
             public string Producto;
-            public string Cantidad;
-            public string Precio;
-
+            public int Cantidad;
+            public int Precio;
         }
 
-        private RegistroVentas[] vectorVentas = new RegistroVentas[100];
-        private int indice = 0;
+        
+        RegistroVentas[] vectorVentas = new RegistroVentas[10];
 
-
-
+        
+        int indice = 0;
 
         private void cbxProducto_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cbxProducto.SelectedIndex == -1)
             {
                 nudCantidad.Enabled = false;
-
             }
-
             else
             {
                 nudCantidad.Enabled = true;
@@ -63,34 +55,35 @@ namespace pryRoldanRegistroVentas
 
         private void cmdAceptar_Click(object sender, EventArgs e)
         {
-            
             if (cbxProducto.SelectedIndex == -1 || nudCantidad.Value == 0 || mtxPrecioUnitario.Text == "")
             {
                 MessageBox.Show("Faltan completar datos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            else
+
+            if (indice >= 10)
             {
-                vFecha = dtpFecha.Value;
-                vProducto = cbxProducto.Text;
-                vCantidad = Convert.ToInt32(nudCantidad.Value);
-                vPrecio = Convert.ToInt32(mtxPrecioUnitario.Text);
-
-                //Mostrar Resultados
-                lblResultado.Text +=
-                    vFecha + " " + vProducto
-                    + " " + "Cantidad: " + vCantidad + " " + "$" + vPrecio + "\n";
-                LimpiarResultados();
-
-                vectorVentas[indice] = new RegistroVentas
-                {
-                    Fecha = vFecha.ToShortDateString(),
-                    Producto = vProducto,
-                    Cantidad = vCantidad.ToString(),
-                    Precio = vPrecio.ToString()
-                };
-                indice++;
+                MessageBox.Show("El vector de ventas está completo (10 registros).", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
+
+           
+            vectorVentas[indice].Fecha = dtpFecha.Value;
+            vectorVentas[indice].Producto = cbxProducto.Text;
+            vectorVentas[indice].Cantidad = Convert.ToInt32(nudCantidad.Value);
+            vectorVentas[indice].Precio = Convert.ToInt32(mtxPrecioUnitario.Text);
+
+           
+            lblResultado.Text +=
+                vectorVentas[indice].Fecha.ToShortDateString() + " - " +
+                vectorVentas[indice].Producto + " | " +
+                "Cantidad: " + vectorVentas[indice].Cantidad + " | " +
+                "Precio: $" + vectorVentas[indice].Precio + "\n";
+
+           
+            indice++;
+
+            LimpiarResultados();
         }
 
         private void LimpiarResultados()
@@ -105,3 +98,4 @@ namespace pryRoldanRegistroVentas
         }
     }
 }
+
